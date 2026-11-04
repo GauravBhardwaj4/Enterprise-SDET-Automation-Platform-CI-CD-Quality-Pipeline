@@ -1,6 +1,6 @@
 # Enterprise SDET Automation Platform & CI/CD Quality Pipeline
 
-[![CI/CD Quality Gate](https://github.com/gauravbhardwaj4/sdet-e2e-automation-platform/actions/workflows/sdet-pipeline.yml/badge.svg)](https://github.com/your-username/sdet-e2e-automation-platform/actions)
+[![CI/CD Quality Gate](https://github.com/GauravBhardwaj4/Enterprise-SDET-Automation-Platform-CI-CD-Quality-Pipeline/actions/workflows/sdet-pipeline.yml/badge.svg)](https://github.com/GauravBhardwaj4/Enterprise-SDET-Automation-Platform-CI-CD-Quality-Pipeline/actions)
 [![Java](https://img.shields.io/badge/Java-17%2B-ED8B00?style=flat&logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
 [![Selenium WebDriver](https://img.shields.io/badge/Selenium-4.x-43B02A?style=flat&logo=selenium&logoColor=white)](https://www.selenium.dev/)
 [![TestNG](https://img.shields.io/badge/TestNG-Parallel%20Execution-FF7F00?style=flat)](https://testng.org/)
@@ -11,9 +11,16 @@
 
 ## Overview
 
-An end-to-end, production-style **test automation framework and CI/CD quality pipeline**. It pairs a thread-safe Selenium/TestNG framework with a fully containerized, multi-stage GitHub Actions pipeline — static analysis, ephemeral environment provisioning, parallel test execution, and automated quality gating on every pull request.
+An end-to-end, production-style **test automation framework and CI/CD quality pipeline** built around **[SauceDemo](https://www.saucedemo.com/)** as the target application under test. It pairs a thread-safe Java Selenium/TestNG framework with a fully containerized, multi-stage GitHub Actions pipeline—handling static analysis, ephemeral environment orchestration, parallel UI regression suites, and automated quality gating on every pull request.
 
-The goal of this repo is to demonstrate practical SDET + DevOps skills together: not just writing UI tests, but owning the infrastructure and pipeline that runs them.
+The core objective of this repository is to demonstrate practical SDET + DevOps engineering excellence: combining robust Page Object Model (POM) automation patterns with modern pipeline observability and quality gates.
+
+## Target Application: SauceDemo E2E Flows
+
+The framework exercises critical e-commerce user journeys against SauceDemo:
+- **Authentication Matrix:** Validating standard users, locked-out error states, performance glitches, and problem user UI anomalies.
+- **Inventory Management:** Product catalog sorting (Name A-Z, Z-A, Price Low-High, High-Low) and cart badge validations.
+- **Checkout Workflow:** Complete multi-step checkout (Information entry, tax/total summary calculations, order completion confirmation).
 
 ## Architecture
 
