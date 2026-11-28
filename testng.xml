@@ -1,1 +1,9 @@
-<class name="com.sdet.tests.TestCases.HomePageTest"/>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name ="Enterprise SDET Suite">
+    <test name="Smoke Tests">
+        <classes>
+            <class name="com.sdet.tests.TestCases.LoginTest"/>
+        </classes>
+    </test>
+</suite>

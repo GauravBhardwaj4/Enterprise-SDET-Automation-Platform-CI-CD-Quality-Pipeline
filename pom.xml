@@ -9,14 +9,25 @@
     <artifactId>sdet-e2e-automation-platform</artifactId>
     <version>1.0-SNAPSHOT</version>
 
+    <!-- Project Configuration -->
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <selenium.version>4.27.0</selenium.version>
-        <testng.version>7.10.2</testng.version>
+
+        <selenium.version>4.52.0</selenium.version>
+        <testng.version>7.12.0</testng.version>
     </properties>
 
+    <!-- Project Dependencies -->
     <dependencies>
+
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>2.0.16</version>
+            <scope>test</scope>
+        </dependency>
+
         <!-- Selenium WebDriver -->
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
@@ -24,13 +35,33 @@
             <version>${selenium.version}</version>
         </dependency>
 
-        <!-- TestNG test framework -->
+        <!-- TestNG Framework -->
         <dependency>
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
             <version>${testng.version}</version>
             <scope>test</scope>
         </dependency>
+
     </dependencies>
 
+    <!-- Maven Build Configuration -->
+    <build>
+        <plugins>
+
+            <!-- Maven Surefire for TestNG Execution -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+
+                <configuration>
+                    <suiteXmlFiles>
+                        <suiteXmlFile>testng.xml</suiteXmlFile>
+                    </suiteXmlFiles>
+                </configuration>
+            </plugin>
+
+        </plugins>
+    </build>
 </project>
