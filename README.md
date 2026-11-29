@@ -1,151 +1,322 @@
 # Enterprise SDET Automation Platform & CI/CD Quality Pipeline
 
-[![CI/CD Quality Gate](https://github.com/GauravBhardwaj4/Enterprise-SDET-Automation-Platform-CI-CD-Quality-Pipeline/actions/workflows/sdet-pipeline.yml/badge.svg)](https://github.com/GauravBhardwaj4/Enterprise-SDET-Automation-Platform-CI-CD-Quality-Pipeline/actions)
-[![Java](https://img.shields.io/badge/Java-17%2B-ED8B00?style=flat&logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
-[![Selenium WebDriver](https://img.shields.io/badge/Selenium-4.x-43B02A?style=flat&logo=selenium&logoColor=white)](https://www.selenium.dev/)
-[![TestNG](https://img.shields.io/badge/TestNG-Parallel%20Execution-FF7F00?style=flat)](https://testng.org/)
-[![Docker](https://img.shields.io/badge/Docker-Containerized%20Grid-2496ED?style=flat&logo=docker&logoColor=white)](https://www.docker.com/)
-[![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI%2FCD-2088FF?style=flat&logo=github-actions&logoColor=white)](https://github.com/features/actions)
-[![SonarQube](https://img.shields.io/badge/SonarQube-Quality%20Gate-4E9BCD?style=flat&logo=sonarqube&logoColor=white)](https://www.sonarqube.org/)
-[![Allure Report](https://img.shields.io/badge/Allure-Test%20Reporting-65C178?style=flat)](https://qameta.io/allure-report/)
+> **A Java + Selenium + TestNG automation framework being developed into a CI/CD-driven quality engineering platform.**
+>
+> **Project status:** Active development · Framework foundation established · UI test coverage expanding
+
+[![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)](https://openjdk.org/)
+[![Selenium](https://img.shields.io/badge/Selenium-4.x-43B02A?logo=selenium&logoColor=white)](https://www.selenium.dev/)
+[![TestNG](https://img.shields.io/badge/TestNG-7.x-FF7F00)](https://testng.org/)
+[![Maven](https://img.shields.io/badge/Maven-Build-C71A36?logo=apachemaven&logoColor=white)](https://maven.apache.org/)
+[![Status](https://img.shields.io/badge/Status-In%20Development-2271b1)](#implementation-status)
+
+**Application under test:** [Automation Exercise](https://automationexercise.com/)  
+**Test scenarios:** [Official Automation Exercise test cases](https://automationexercise.com/test_cases)  
+**Repository:** [Enterprise-SDET-Automation-Platform-CI-CD-Quality-Pipeline](https://github.com/GauravBhardwaj4/Enterprise-SDET-Automation-Platform-CI-CD-Quality-Pipeline)
+
+---
 
 ## Overview
 
-An end-to-end, production-style **test automation framework and CI/CD quality pipeline** built around **[SauceDemo](https://www.saucedemo.com/)** as the target application under test. It pairs a thread-safe Java Selenium/TestNG framework with a fully containerized, multi-stage GitHub Actions pipeline—handling static analysis, ephemeral environment orchestration, parallel UI regression suites, and automated quality gating on every pull request.
+This repository documents the iterative development of a **maintainable end-to-end test automation framework** using **Java, Selenium WebDriver, TestNG, and Maven**. It is designed to evolve into a broader **software quality engineering platform** with parallel browser execution, API-assisted testing, containerized test infrastructure, automated reporting, security scans, and pull-request quality gates.
 
-The core objective of this repository is to demonstrate practical SDET + DevOps engineering excellence: combining robust Page Object Model (POM) automation patterns with modern pipeline observability and quality gates.
+Unlike a collection of independent Selenium scripts, the project emphasizes **separation of concerns, reusable components, test isolation, readable assertions, and reproducible execution**. Features are introduced incrementally and validated before being added to the pipeline.
 
-## Target Application: SauceDemo E2E Flows
+### Engineering goals
 
-The framework exercises critical e-commerce user journeys against SauceDemo:
-- **Authentication Matrix:** Validating standard users, locked-out error states, performance glitches, and problem user UI anomalies.
-- **Inventory Management:** Product catalog sorting (Name A-Z, Z-A, Price Low-High, High-Low) and cart badge validations.
-- **Checkout Workflow:** Complete multi-step checkout (Information entry, tax/total summary calculations, order completion confirmation).
+- Automate realistic e-commerce workflows against **Automation Exercise**.
+- Apply the **Page Object Model (POM)** to keep locators and page actions separate from test assertions.
+- Centralize browser creation and cleanup using **TestNG lifecycle hooks**.
+- Support **thread-isolated WebDriver instances** with `ThreadLocal<WebDriver>`.
+- Build dependable tests using **explicit waits**, strong assertions, and failure diagnostics.
+- Integrate quality controls into **GitHub Actions** as features become ready.
+- Measure execution time, reliability, and coverage rather than claiming unverified performance improvements.
+
+---
+
+## Implementation status
+
+The table below distinguishes demonstrated work from future objectives. Planned items are **not represented as operational features**.
+
+| Capability | Status | Notes |
+| --- | --- | --- |
+| Maven / Java project setup | ✅ Implemented | Main sources compiled successfully |
+| Selenium + TestNG execution | ✅ Implemented | Local test run confirmed passing |
+| `BaseTest` lifecycle hooks | ✅ Implemented | Chrome setup and browser teardown |
+| `DriverFactory` using `ThreadLocal<WebDriver>` | ✅ Implemented | Thread-isolated storage and cleanup |
+| Initial `LoginPage` page object | ✅ Started | Basic navigation action |
+| Collections-based Selenium practice | ✅ Practiced | `findElements`, `List<WebElement>`, visibility checks |
+| Official application test-case coverage | 🚧 In progress | Building scenarios incrementally |
+| Page Object Model coverage and reusable waits | 📋 Planned | Expand page and component classes |
+| Data-driven and cross-browser execution | 📋 Planned | TestNG DataProviders, Chrome/Firefox |
+| Failure screenshots, listeners, reports | 📋 Planned | Allure and/or another reporting option |
+| Parallel regression suite | 📋 Planned | Validate thread-safe test isolation |
+| API-assisted test setup | 📋 Planned | Only for supported API operations |
+| Docker / Selenium Grid | 📋 Planned | Containerize test runner and browser infrastructure |
+| GitHub Actions workflow | 📋 Planned | Build, test, scan, report, quality gates |
+| SonarQube / OWASP Dependency-Check | 📋 Planned | Static analysis and dependency vulnerability checks |
+
+> **Note:** A passing local test verifies the framework's basic execution path; it does not establish full regression coverage, parallel stability, or CI readiness.
+
+---
+
+## Target application and test coverage
+
+The framework uses [Automation Exercise](https://automationexercise.com/), a public e-commerce practice application. The [official test case catalog](https://automationexercise.com/test_cases) serves as the functional requirements baseline.
+
+| Test area | Planned coverage |
+| --- | --- |
+| Authentication | User registration, successful/unsuccessful login, logout, duplicate registration |
+| Site navigation | Home, test cases, contact form |
+| Product discovery | Product listing, detail pages, search, categories, brands, reviews |
+| Shopping cart | Add, remove, quantity, cart persistence |
+| Checkout | Checkout steps, order-related validations, address and invoice checks |
+| Subscription | Subscription from relevant application pages |
+| UI behavior | Scrolling, navigation controls, visibility and state checks |
+
+Each automated scenario should trace back to an official case ID and include a clear **precondition, action, assertion, and cleanup strategy**.
+
+### Example test traceability
+
+| Official case | Scenario | Automation status |
+| --- | --- | --- |
+| TC03 | Login with incorrect email and password | Planned |
+| TC07 | Verify Test Cases page | In development |
+| TC09 | Search product | Planned |
+| TC12 | Add products to cart | Planned |
+| TC25 | Scroll up using arrow button | Planned |
+
+---
 
 ## Architecture
 
+```text
+                          Developer / QA
+                               │
+                         Commit or PR
+                               │
+                               ▼
+                    GitHub Actions (planned)
+                               │
+                 ┌─────────────┴─────────────┐
+                 ▼                           ▼
+          Build & static checks       Dependency scanning
+                 │                           │
+                 └─────────────┬─────────────┘
+                               ▼
+                     Automated UI tests
+                     Maven + TestNG
+                               │
+                ┌──────────────┴──────────────┐
+                ▼                             ▼
+        Page Object Model               DriverFactory
+         Page interactions             ThreadLocal driver
+                │                             │
+                └──────────────┬──────────────┘
+                               ▼
+                   Selenium WebDriver
+                               │
+               Browser execution / Grid
+                               │
+                               ▼
+                      Automation Exercise
+                               │
+                               ▼
+               Assertions, reports, artifacts
+                               │
+                               ▼
+                 PR quality gate (planned)
 ```
-Developer / QA Pull Request
-        │
-        ▼  (triggers workflow)
-GitHub Actions CI Pipeline
-        │
-        ├── Stage 1: Shift-Left Security
-        │     • SonarQube static code analysis
-        │     • OWASP Dependency-Check scan
-        │
-        ├── Stage 2: Ephemeral Infra Provisioning
-        │     • docker-compose brings up the System Under Test
-        │     • Health check on port 8080 before tests start
-        │
-        ├── Stage 3: Distributed Test Execution
-        │     • Maven Surefire + TestNG parallel suite
-        │     • ThreadLocal WebDriver (headless Chrome/Firefox)
-        │     • Hybrid data seeding: RestAssured (API) + Selenium (UI)
-        │     • 4x parallel worker threads
-        │
-        └── Stage 4: Quality Gate & Observability
-              • Allure / ExtentReports dashboards
-              • Screenshot capture on failure (TestNG listener)
-              • PR blocked automatically on test failure or SLA breach
-              • Automatic teardown of ephemeral resources
-```
 
-## Tech Stack
+**Current execution path:** TestNG → `BaseTest` → `DriverFactory` → ChromeDriver → Automation Exercise. The remaining pipeline stages are design targets.
 
-| Domain | Tools | Purpose |
-|---|---|---|
-| Core Automation | Java 17, Selenium WebDriver 4 | Page Object Model, thread-safe parallel execution |
-| Test Runner | TestNG, Maven Surefire | DataProviders, RetryAnalyzer, custom listeners |
-| API / Hybrid Setup | RestAssured, Jackson | Seed test data via API to avoid UI-driven flakiness |
-| Containerization | Docker, Docker Compose | Isolated, disposable execution environments |
-| CI/CD | GitHub Actions | Multi-stage, matrix-driven PR pipeline |
-| Security & Quality | SonarQube, OWASP Dependency-Check | Static analysis and vulnerability scanning |
-| Observability | Allure, ExtentReports | Execution analytics, failure evidence, artifacts |
+### Design principles
 
-## Repository Structure
+**Page Object Model.** Page classes own selectors and user interactions, while test classes own validations. This reduces duplicated locators and makes UI changes easier to maintain.
 
-```
-├── .github/workflows/
-│   └── sdet-pipeline.yml         # Multi-stage CI/CD workflow
+**Thread-isolated browser lifecycle.** `DriverFactory` stores drivers per thread with `ThreadLocal`; `BaseTest` handles setup and teardown. Parallel safety will be verified when parallel execution is added.
+
+**Reliable synchronization.** Prefer Selenium explicit waits around meaningful UI states instead of fixed `Thread.sleep()` delays.
+
+**Test independence.** Scenarios should avoid relying on the outcome or ordering of unrelated tests and should clean up created state where practical.
+
+**Evidence-led quality gates.** A CI pipeline should fail on relevant test or scan failures, preserve useful evidence, and report measured outcomes.
+
+---
+
+## Technology stack
+
+| Layer | Technology | Purpose |
+| --- | --- | --- |
+| Language | Java (compiler release 21) | Test implementation |
+| Browser automation | Selenium WebDriver 4 | Browser interaction |
+| Test framework | TestNG 7 | Test lifecycle and assertions |
+| Build and execution | Maven, Maven Surefire | Dependency management and test runs |
+| Logging | SLF4J | Application/test logging |
+| Page modeling | Page Object Model | Maintainable UI abstractions |
+| Reporting *(planned)* | Allure | Execution results and attachments |
+| API testing *(planned)* | REST Assured | API checks and supported test setup |
+| Containerization *(planned)* | Docker, Selenium Grid | Portable browser test execution |
+| CI/CD *(planned)* | GitHub Actions | Automated verification on changes |
+| Quality/security *(planned)* | SonarQube, OWASP Dependency-Check | Static analysis and dependency review |
+
+---
+
+## Repository structure
+
+The tree below shows the **current primary packages**, followed by planned additions. Actual files may evolve as the framework grows.
+
+```text
+Enterprise-SDET-Automation-Platform-CI-CD-Quality-Pipeline/
 ├── src/
-│   ├── main/java/com/sdet/
-│   │   ├── pageobjects/          # Page Object Model classes
-│   │   ├── utils/                # DriverFactory, ConfigReader, API client
-│   │   └── resources/            # qa.properties, test data JSON
-│   └── test/java/com/sdet/
-│       ├── tests/                # Regression and smoke test classes
-│       ├── base/                 # BaseTest, listeners, RetryAnalyzer
-│       └── resources/testsuites/ # TestNG suite XML definitions
-├── docker-compose.yml            # SUT + test runner orchestration
-├── Dockerfile.test               # Headless Chrome test runner image
-├── pom.xml                       # Dependencies, Surefire, Sonar profile
-├── testng.xml                    # Master test suite
+│   ├── main/
+│   │   └── java/com/sdet/
+│   │       ├── pageobjects/
+│   │       │   └── LoginPage.java
+│   │       └── utils/
+│   │           └── DriverFactory.java
+│   └── test/
+│       ├── java/
+│       │   ├── com/sdet/tests/
+│       │   │   ├── base/
+│       │   │   │   └── BaseTest.java
+│       │   │   └── TestCases/
+│       │   │       └── ...
+│       │   └── Practice/
+│       │       └── TestClass.java
+│       └── resources/
+│           └── logging.properties
+├── pom.xml
 └── README.md
+
+# Planned additions (not yet guaranteed to exist):
+# .github/workflows/sdet-pipeline.yml
+# docker-compose.yml
+# Dockerfile.test
+# testng-parallel.xml
+# config files, listeners, reports, test-data fixtures
 ```
 
-## Design Highlights
+---
 
-**Thread-safe WebDriver.** Each parallel test thread gets its own driver instance via `ThreadLocal`, preventing session cross-talk:
+## Getting started
 
-```java
-public class DriverFactory {
-    private static final ThreadLocal<WebDriver> driver = new ThreadLocal<>();
+### Prerequisites
 
-    public static WebDriver getDriver() {
-        return driver.get();
-    }
+- **JDK 21 or later**, with Maven configured to compile for Java 21
+- **Maven**
+- **Google Chrome** available locally
+- **IntelliJ IDEA** (optional, recommended for local TestNG execution)
+- Internet access to Automation Exercise
 
-    public static void setDriver(WebDriver instance) {
-        driver.set(instance);
-    }
+### Clone the repository
 
-    public static void quitDriver() {
-        if (driver.get() != null) {
-            driver.get().quit();
-            driver.remove();
-        }
-    }
-}
-```
-
-**Hybrid UI + API data seeding.** Rather than clicking through the UI to create test preconditions (slow, flaky), state like user registration or inventory setup is seeded directly via RestAssured before Selenium runs UI assertions.
-
-**Containerized headless execution.** The test runner image uses:
-```
---headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu
-```
-
-## Getting Started
-
-**Prerequisites:** JDK 17+, Maven 3.8+, Docker & Docker Compose (optional, for containerized runs).
-
-Run tests locally:
 ```bash
-git clone https://github.com/gauravbhardwaj4/sdet-e2e-automation-platform.git
-cd sdet-e2e-automation-platform
-mvn clean test -DsuiteXmlFile=testng-parallel.xml -Dbrowser=chrome -Dheadless=true
+git clone https://github.com/GauravBhardwaj4/Enterprise-SDET-Automation-Platform-CI-CD-Quality-Pipeline.git
+cd Enterprise-SDET-Automation-Platform-CI-CD-Quality-Pipeline
 ```
 
-Run via Docker Compose (spins up the app + test container, tears down on exit):
+### Compile the framework and tests
+
 ```bash
-docker-compose up --build --abort-on-container-exit --exit-code-from test-runner
+mvn clean test-compile
 ```
 
-View the Allure report:
+### Run a specific TestNG test
+
+In IntelliJ, open a test method, right-click it, and select **Run**. This is the most predictable way to execute the current practice tests while suite organization is still in progress.
+
+Once the TestNG suite XML has been verified and checked in, Maven execution can use:
+
 ```bash
-mvn allure:serve
+mvn clean test
 ```
 
-## Results / Impact
+> **Important:** The current Maven configuration may reference `testng.xml`; make sure the suite file exists and lists intended tests before running the full suite. Do not assume every class in the repository belongs to the regression suite.
 
-- Cut full regression cycle from ~45 minutes to under 8 minutes via parallel `ThreadLocal` execution and containerized workers.
-- Reduced test flakiness by replacing UI-based setup with direct API data seeding.
-- Blocks merges automatically on failed tests, SonarQube quality gate failures, or dependency vulnerabilities.
-- Ephemeral containers keep CI compute cost minimal — nothing runs when there's no PR to test.
+---
+
+## Roadmap
+
+### Phase 1 — Framework foundations
+
+- [x] Maven / Selenium / TestNG project setup
+- [x] Centralized browser setup and teardown
+- [x] `ThreadLocal<WebDriver>` factory
+- [x] Initial POM class and local Selenium exercises
+- [ ] Stable smoke suite with explicit waits and meaningful assertions
+
+### Phase 2 — Functional automation
+
+- [ ] Automate official test cases by module
+- [ ] Centralize common page components and waits
+- [ ] Add TestNG groups and DataProviders
+- [ ] Configure cross-browser execution
+- [ ] Validate test independence and parallel behavior
+
+### Phase 3 — Diagnostics and reporting
+
+- [ ] Screenshot on failure
+- [ ] TestNG listeners and structured logging
+- [ ] Allure results and report generation
+- [ ] Capture test artifacts in CI
+
+### Phase 4 — Containerized execution and APIs
+
+- [ ] Dockerize the test runner
+- [ ] Add Selenium Grid as needed
+- [ ] Integrate supported API test flows
+- [ ] Verify execution parity between local and CI environments
+
+### Phase 5 — CI/CD quality pipeline
+
+- [ ] GitHub Actions build and test stages
+- [ ] SonarQube static analysis
+- [ ] OWASP dependency scanning
+- [ ] Pull-request test results and failure artifacts
+- [ ] Enforce appropriate merge checks
+- [ ] Benchmark sequential vs. parallel regression runtime
+
+> Automation Exercise is a **publicly hosted application**, not an application bundled with this repository. Docker will initially run the **test infrastructure**, not a local copy of the website.
+
+---
+
+## Metrics and evidence
+
+As the framework matures, this section will be updated using **actual measured results** rather than estimates.
+
+| Metric | Current baseline | Target |
+| --- | --- | --- |
+| Verified local TestNG execution | Passing sample test | Stable smoke/regression suite |
+| Official case automation coverage | In progress | Tracked by official test ID |
+| Parallel execution | Not yet benchmarked | Independent concurrent runs |
+| Execution time reduction | Not yet measured | Report sequential/parallel comparison |
+| CI quality gate | Not yet deployed | Verified PR enforcement |
+
+When available, CI workflow badges, example Allure reports, and execution screenshots will be added here.
+
+---
+
+## Learning and interview value
+
+This project is designed to demonstrate the ability to explain not just **what** a framework does, but **why** it is structured this way:
+
+- Why `ThreadLocal` is used to isolate WebDriver instances
+- How TestNG setup and teardown hooks interact with Page Objects
+- When `findElement` differs from `findElements`
+- Why explicit waits are safer than fixed delays
+- How to design reliable, independent regression tests
+- What makes a CI quality gate meaningful
+- How to investigate failures using logs, screenshots, and test results
+
+---
 
 ## Author
 
-**Role:** SDET / QA Automation & DevOps Engineer
-**LinkedIn:** _add your link_
-**Email:** _add your email_
+**Gaurav Bhardwaj**  
+**Focus:** Software QA · Java Selenium Automation · SDET · CI/CD Quality Engineering  
+**GitHub:** [GauravBhardwaj4](https://github.com/GauravBhardwaj4)
+
+---
+
+**Disclaimer:** This is an independent learning and portfolio project. [Automation Exercise](https://automationexercise.com/) is an external demonstration website. Test execution must respect the website's availability and usage conditions.
