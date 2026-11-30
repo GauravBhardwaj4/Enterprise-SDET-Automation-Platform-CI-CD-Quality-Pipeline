@@ -22,7 +22,7 @@ jobs:
       - name: Install Gitleaks
         run: |
           VERSION=8.24.3
-          curl -fsSL \
+          curl -fsSL --proto '=https' --proto-redir '=https' \
             "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz" \
             -o gitleaks.tar.gz
           mkdir -p "$HOME/.local/bin"
